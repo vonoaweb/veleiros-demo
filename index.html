@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veleiro's Mar y Tierra · Mariscos en Puerta de Hierro, Zapopan</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Aguachiles, tostadas, tacos de camarón, cortes y micheladas en Plaza Unicenter, Puerta de Hierro. Muestra de página hecha por Vonoa.">
+<meta name="theme-color" content="#0e2233">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0e2233; --navy-2:#132d43; --navy-3:#1b3a55;
+  --teal:#1aa6a6; --teal-2:#7fd3cf; --teal-d:#11797b;
+  --foam:#f4efe4; --foam-2:#e9e1d0;
+  --serif:"DM Serif Display", Georgia, serif;
+  --sans:"Archivo", system-ui, sans-serif;
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--foam);color:var(--navy);font-family:var(--sans);font-size:16px;line-height:1.5;overflow-x:hidden}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+.wide{font-stretch:125%;text-transform:uppercase;letter-spacing:.14em;font-size:.72rem;font-weight:600}
+.serif{font-family:var(--serif);font-weight:400}
+.wrap{width:min(1240px,100% - 2.5rem);margin-inline:auto}
+
+/* ---------- aviso + nav ---------- */
+.aviso{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--navy);color:var(--foam);text-align:center;font-size:.72rem;padding:.35rem 1rem;letter-spacing:.02em}
+.aviso b{color:var(--teal-2);font-weight:600}
+.nav{position:fixed;top:1.65rem;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:.9rem clamp(1rem,3vw,2.2rem);transition:color .5s,background .4s,backdrop-filter .4s}
+.nav.night{color:var(--foam)}
+.nav.solid{background:color-mix(in srgb,var(--foam) 86%,transparent);backdrop-filter:blur(10px);color:var(--navy)}
+.nav.solid.dark{background:color-mix(in srgb,var(--navy) 88%,transparent);color:var(--foam)}
+.brand{display:flex;align-items:center;gap:.65rem;text-decoration:none}
+.brand svg{width:40px;height:40px;transition:transform .2s linear}
+.brand span{font-family:var(--serif);font-style:italic;font-size:1.45rem;line-height:1}
+.brand small{display:block;font-family:var(--sans);font-style:normal;font-size:.55rem;letter-spacing:.32em;font-stretch:125%;margin-top:.2rem;opacity:.75}
+.nav-links{display:flex;gap:1.8rem;align-items:center}
+.nav-links a{text-decoration:none}
+.nav-links a.l{position:relative}
+.nav-links a.l::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+.nav-links a.l:hover::after{transform:scaleX(1);transform-origin:left}
+.pill{display:inline-flex;align-items:center;gap:.55rem;border:1px solid currentColor;border-radius:999px;padding:.55rem 1rem;transition:background .3s,color .3s}
+.pill:hover{background:var(--teal);border-color:var(--teal);color:var(--foam)}
+.pill .n{background:var(--teal);color:var(--foam);border-radius:999px;min-width:1.4rem;height:1.4rem;display:grid;place-items:center;font-size:.72rem;font-weight:700;transition:transform .3s}
+.pill .n.bump{transform:scale(1.35)}
+@media (max-width:820px){.nav-links a.l{display:none}.nav-links{gap:.6rem}}
+
+/* ---------- HERO: travesía ---------- */
+.hero{position:relative;height:340vh}
+.hero-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#mar{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer}
+.hero-copy{position:absolute;inset:0;pointer-events:none;padding:clamp(6.5rem,14vh,9rem) clamp(1.2rem,4vw,3rem) 0}
+.hero-copy .kicker{display:flex;gap:1rem;align-items:center;margin-bottom:1.2rem}
+.hero-copy .kicker i{display:block;width:42px;height:1px;background:currentColor}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(4rem,15.5vw,15rem);line-height:.82;letter-spacing:-.02em}
+.hero h1 em{display:block;font-size:.36em;letter-spacing:0;margin-top:.15em;padding-left:.12em}
+.hero-copy,.hero-hint,.chap{color:var(--navy);transition:color .8s}
+.hero.night .hero-copy,.hero.night .hero-hint,.hero.night .chap{color:var(--foam)}
+.chap{position:absolute;left:clamp(1.2rem,4vw,3rem);top:40vh;max-width:32rem;opacity:0}
+.chap .num{font-family:var(--serif);font-style:italic;font-size:1.1rem;opacity:.7}
+.chap p{font-family:var(--serif);font-size:clamp(1.7rem,3.4vw,2.9rem);line-height:1.05;margin-top:.3rem}
+.hero-hint{position:absolute;right:clamp(1.2rem,4vw,3rem);bottom:clamp(6rem,17vh,9rem);text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:.6rem}
+.hero-hint .tap{font-size:.85rem;opacity:.85;max-width:15rem}
+.hero-ctas{position:absolute;left:clamp(1.2rem,4vw,3rem);bottom:clamp(6rem,17vh,9rem);display:flex;gap:.7rem;flex-wrap:wrap;pointer-events:auto}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.4rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:.92rem;transition:transform .3s var(--ease),background .3s,color .3s}
+.btn:hover{transform:translateY(-2px)}
+.btn-teal{background:var(--teal);color:var(--foam)}
+.btn-teal:hover{background:var(--teal-d)}
+.btn-line{border:1px solid currentColor}
+.coords{position:absolute;right:clamp(1.2rem,4vw,3rem);top:clamp(6.5rem,14vh,9rem);text-align:right;font-variant-numeric:tabular-nums}
+.coords b{display:block;font-family:var(--serif);font-weight:400;font-size:1.5rem;letter-spacing:0;text-transform:none;font-stretch:100%}
+@media (max-width:720px){
+  .coords{display:none}
+  .hero-hint{bottom:auto;top:calc(clamp(6.5rem,14vh,9rem) + 12.5rem)}
+  .hero-hint{right:auto;left:clamp(1.2rem,4vw,3rem);align-items:flex-start;text-align:left}
+  .hero-ctas{bottom:auto;top:calc(clamp(6.5rem,14vh,9rem) + 16.5rem)}
+}
+
+/* ---------- inmersión ---------- */
+.dive{position:relative;height:150vh;background:var(--navy)}
+.dive-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center;color:var(--foam)}
+.dive svg.wl{position:absolute;left:0;width:100%;height:30vh;top:0}
+.dive .bub{position:absolute;bottom:-20px;border:1.5px solid var(--teal-2);border-radius:50%;opacity:.55}
+.manifesto{position:relative;width:min(1100px,92vw);text-align:center}
+.manifesto p{font-family:var(--serif);font-size:clamp(2rem,5.4vw,4.6rem);line-height:1.04}
+.manifesto p .w{opacity:.14;transition:opacity .2s}
+.manifesto p .w.on{opacity:1}
+.manifesto p .w.t{color:var(--teal-2);font-style:italic}
+.manifesto .wide{margin-top:2rem;color:var(--teal-2)}
+
+/* ---------- cinta ---------- */
+.cinta{background:var(--teal);color:var(--foam);overflow:hidden;padding:1.05rem 0;border-block:1px solid var(--teal-d)}
+.cinta-track{display:flex;gap:2.5rem;white-space:nowrap;width:max-content;animation:corre 38s linear infinite}
+.cinta span{font-family:var(--serif);font-size:1.6rem;display:inline-flex;align-items:center;gap:2.5rem}
+.cinta span::after{content:"";width:22px;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f4efe4' stroke-width='1.6'%3E%3Ccircle cx='12' cy='12' r='8'/%3E%3Ccircle cx='12' cy='12' r='2.5'/%3E%3Cpath d='M12 1v6M12 17v6M1 12h6M17 12h6M4.2 4.2l4.3 4.3M15.5 15.5l4.3 4.3M4.2 19.8l4.3-4.3M15.5 8.5l4.3-4.3'/%3E%3C/svg%3E") center/contain no-repeat}
+@keyframes corre{to{transform:translateX(-50%)}}
+
+/* ---------- aguachile ---------- */
+.agua{background:var(--navy);color:var(--foam);padding:clamp(5rem,12vw,9rem) 0}
+.agua .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+.sec-head .wide{color:var(--teal-2)}
+.sec-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,6.4vw,5.6rem);line-height:.95;margin:.8rem 0 1.2rem}
+.sec-head h2 em{color:var(--teal-2)}
+.bowl-wrap{position:relative;aspect-ratio:1;max-width:560px;width:100%;margin-inline:auto}
+.bowl-wrap svg{width:100%;height:100%;overflow:visible}
+#bowl-spin{transform-origin:250px 250px}
+#liquid{transition:fill .9s var(--ease)}
+.agua-tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.6rem 0 1.8rem}
+.agua-tabs button{border:1px solid color-mix(in srgb,var(--foam) 35%,transparent);border-radius:999px;padding:.6rem 1.05rem;font-size:.9rem;display:flex;align-items:center;gap:.5rem;transition:all .3s}
+.agua-tabs button i{width:12px;height:12px;border-radius:50%;display:block}
+.agua-tabs button[aria-pressed=true]{background:var(--foam);color:var(--navy);border-color:var(--foam)}
+.agua-card{border-top:1px solid color-mix(in srgb,var(--foam) 22%,transparent);padding-top:1.4rem;min-height:12rem}
+.agua-card .row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.agua-card h3{font-family:var(--serif);font-weight:400;font-size:2.1rem}
+.agua-card .price{font-family:var(--serif);font-size:2.1rem;color:var(--teal-2)}
+.agua-card p{opacity:.8;margin:.4rem 0 1.2rem;max-width:30rem}
+@media (max-width:860px){.agua .wrap{grid-template-columns:1fr}.bowl-wrap{max-width:400px}}
+
+/* ---------- favoritos (horizontal) ---------- */
+.favs{background:var(--foam);position:relative}
+.favs-pin{height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.favs-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:clamp(1rem,3vh,2.2rem)}
+.favs-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,5.5vw,4.8rem);line-height:.95}
+.favs-head p{max-width:22rem;opacity:.75}
+.favs-track{display:flex;gap:1.4rem;padding-left:max(1.25rem,calc((100vw - 1240px)/2));width:max-content;will-change:transform}
+.card{width:clamp(230px,min(26vw,40vh),360px);flex:none;position:relative}
+.card figure{aspect-ratio:3/4;overflow:hidden;border-radius:4px;position:relative;background:var(--foam-2)}
+.card img{width:100%;height:120%;object-fit:cover;transform:translateY(-8%)}
+.card .tag{position:absolute;top:.8rem;left:.8rem;background:var(--foam);color:var(--navy);border-radius:999px;padding:.3rem .7rem;font-size:.7rem}
+.card .meta{display:flex;justify-content:space-between;align-items:baseline;margin-top:.8rem;gap:.8rem}
+.card h3{font-family:var(--serif);font-weight:400;font-size:1.55rem;line-height:1.05}
+.card .price{font-family:var(--serif);font-size:1.4rem;color:var(--teal-d)}
+.card p{font-size:.88rem;opacity:.72;margin-top:.25rem}
+.card .add{margin-top:.7rem}
+.card.fin{display:flex;flex-direction:column;justify-content:center;gap:1rem;padding:2rem;background:var(--navy);color:var(--foam);border-radius:4px;aspect-ratio:3/4;align-self:flex-start}
+.card.fin p{font-family:var(--serif);font-size:2rem;opacity:1;line-height:1.05}
+.add{display:inline-flex;align-items:center;gap:.45rem;font-size:.82rem;font-weight:600;border:1px solid currentColor;border-radius:999px;padding:.42rem .85rem;transition:background .25s,color .25s,border-color .25s}
+.add:hover{background:var(--teal);border-color:var(--teal);color:var(--foam)}
+@media (max-width:760px){
+  .favs-pin{height:auto;padding:5rem 0}
+  .favs-head{flex-direction:column;align-items:flex-start;gap:.8rem}
+  .favs-track{overflow-x:auto;width:auto;scroll-snap-type:x mandatory;scroll-padding-left:1.25rem;padding-right:1.25rem;padding-bottom:1rem}
+  .card{scroll-snap-align:start;width:76vw}
+  .card img{height:100%;transform:none}
+}
+
+/* ---------- carta ---------- */
+.carta{background:var(--foam);padding:clamp(4rem,10vw,8rem) 0 6rem;border-top:1px solid var(--foam-2)}
+.carta-top{display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:end;margin-bottom:2rem}
+.carta-top h2{font-family:var(--serif);font-weight:400;font-size:clamp(3rem,8vw,7rem);line-height:.9}
+.carta-top h2 em{color:var(--teal)}
+.mt{display:inline-flex;border:1px solid var(--navy);border-radius:999px;padding:4px;position:relative}
+.mt button{position:relative;z-index:1;padding:.6rem 1.15rem;border-radius:999px;font-weight:600;font-size:.88rem;transition:color .35s}
+.mt button[aria-pressed=true]{color:var(--foam)}
+.mt .knob{position:absolute;top:4px;bottom:4px;left:4px;border-radius:999px;background:var(--navy);transition:transform .45s var(--ease),width .45s var(--ease)}
+.cats{position:sticky;top:var(--navh,6.3rem);z-index:20;background:var(--foam);display:flex;gap:.4rem;overflow-x:auto;padding:.8rem 0;border-bottom:1px solid var(--foam-2);scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;padding:.5rem .95rem;border-radius:999px;font-size:.86rem;border:1px solid transparent;transition:all .25s}
+.cats button:hover{border-color:var(--navy)}
+.cats button.on{background:var(--teal);color:var(--foam)}
+.cat{padding-top:3rem;scroll-margin-top:10rem}
+.carta{padding-bottom:7rem}
+.cat-h{display:flex;align-items:baseline;gap:1rem;margin-bottom:1.2rem}
+.cat-h h3{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4vw,3rem)}
+.cat-h .wide{color:var(--teal-d)}
+.items{display:grid;grid-template-columns:1fr 1fr;column-gap:4rem}
+.it{display:grid;grid-template-columns:1fr auto;gap:.2rem 1rem;padding:1rem 0;border-bottom:1px dashed color-mix(in srgb,var(--navy) 22%,transparent)}
+.it .nm{display:flex;align-items:baseline;gap:.5rem;font-weight:600;font-size:1.02rem}
+.it .nm::after{content:"";flex:1;border-bottom:1.5px dotted color-mix(in srgb,var(--navy) 35%,transparent);transform:translateY(-4px);min-width:1rem}
+.it .pr{font-family:var(--serif);font-size:1.35rem;color:var(--teal-d);line-height:1}
+.it .ds{font-size:.88rem;opacity:.7;grid-column:1/2}
+.it .qty{grid-column:2/3;display:flex;align-items:center;gap:.4rem;justify-self:end}
+.qty button{width:30px;height:30px;border-radius:50%;border:1px solid var(--navy);display:grid;place-items:center;font-size:1rem;line-height:1;transition:background .2s,color .2s}
+.qty button:hover{background:var(--navy);color:var(--foam)}
+.qty .q{min-width:1.2rem;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.qty .minus,.qty .q{display:none}
+.it.has .qty .minus,.it.has .qty .q{display:grid}
+.it.has{background:linear-gradient(90deg,color-mix(in srgb,var(--teal) 9%,transparent),transparent)}
+.it[hidden],.cat[hidden]{display:none}
+.nota{margin-top:2.5rem;font-size:.85rem;opacity:.7;max-width:46rem}
+@media (max-width:760px){.items{grid-template-columns:1fr}.carta-top{grid-template-columns:1fr}}
+
+/* ---------- números + reseñas ---------- */
+.nums{background:var(--teal);color:var(--foam);padding:clamp(4rem,9vw,7rem) 0}
+.nums-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;border-bottom:1px solid color-mix(in srgb,var(--foam) 35%,transparent);padding-bottom:3rem}
+.nums .big{font-family:var(--serif);font-size:clamp(3.4rem,7vw,6rem);line-height:1;font-variant-numeric:tabular-nums}
+.nums .lbl{margin-top:.4rem;opacity:.9;font-size:.92rem;max-width:14rem}
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:3rem;padding-top:3rem}
+.quotes blockquote{font-family:var(--serif);font-size:clamp(1.5rem,2.8vw,2.3rem);line-height:1.12}
+.quotes cite{display:block;margin-top:1rem;font-style:normal;font-family:var(--sans);font-size:.8rem;opacity:.85}
+@media (max-width:760px){.nums-grid{grid-template-columns:1fr 1fr}.quotes{grid-template-columns:1fr}}
+
+/* ---------- visita ---------- */
+.visita{background:var(--navy);color:var(--foam);padding:clamp(5rem,11vw,9rem) 0 0;overflow:hidden}
+.visita-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(2rem,6vw,6rem)}
+.bitacora{border:1px solid color-mix(in srgb,var(--foam) 25%,transparent);border-radius:6px}
+.bitacora .r{display:grid;grid-template-columns:8.5rem 1fr;gap:1rem;padding:1.05rem 1.3rem;border-bottom:1px solid color-mix(in srgb,var(--foam) 14%,transparent)}
+.bitacora .r:last-child{border-bottom:0}
+.bitacora .k{color:var(--teal-2)}
+.bitacora .v{font-size:1rem}
+.bitacora .v small{display:block;opacity:.6;font-size:.78rem;margin-top:.2rem}
+.open-now{display:inline-flex;align-items:center;gap:.45rem;font-size:.8rem;margin-top:.35rem}
+.open-now i{width:8px;height:8px;border-radius:50%;background:var(--teal-2);box-shadow:0 0 0 0 var(--teal-2);animation:latido 2s infinite}
+.open-now.closed i{background:#8a97a3;animation:none}
+@keyframes latido{70%{box-shadow:0 0 0 9px transparent}}
+.visita .acts{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.8rem}
+.firma{position:relative;margin-top:clamp(4rem,10vw,8rem);height:clamp(10rem,30vw,24rem)}
+.firma .word{position:absolute;left:50%;bottom:-0.12em;transform:translateX(-50%);bottom:8%;font-family:var(--serif);font-style:italic;font-size:clamp(5rem,23vw,26rem);line-height:.8;white-space:nowrap;color:var(--teal)}
+.firma svg{position:absolute;left:0;bottom:0;width:100%;height:36%}
+footer{background:var(--navy-2);color:color-mix(in srgb,var(--foam) 75%,transparent);font-size:.8rem;padding:1.6rem 0;position:relative;z-index:2}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+@media (max-width:760px){.visita-grid{grid-template-columns:1fr}.bitacora .r{grid-template-columns:1fr;gap:.2rem}}
+
+/* ---------- rumbo (barquito de progreso) ---------- */
+.rumbo{position:fixed;left:clamp(1rem,3vw,2rem);bottom:1rem;z-index:40;width:min(250px,50vw);color:var(--navy);pointer-events:none;transition:color .5s,background .5s;background:color-mix(in srgb,var(--foam) 88%,transparent);backdrop-filter:blur(8px);border-radius:14px;padding:.35rem .9rem .45rem}
+.rumbo.dark{background:color-mix(in srgb,var(--navy) 80%,transparent)}
+.rumbo.dark{color:var(--foam)}
+@media (max-width:720px){.rumbo{display:none}.aviso .x{display:none}}
+.rumbo svg{width:100%;height:34px;overflow:visible}
+.rumbo .lbl{font-size:.64rem;margin-top:.15rem;display:flex;justify-content:space-between}
+
+/* ---------- pedido ---------- */
+.fab{position:fixed;right:clamp(1rem,3vw,2rem);bottom:1.1rem;z-index:45;background:var(--teal);color:var(--foam);border-radius:999px;padding:.85rem 1.2rem;font-weight:700;display:flex;gap:.7rem;align-items:center;box-shadow:0 12px 30px -10px rgba(14,34,51,.6);transform:translateY(160%);transition:transform .5s var(--ease)}
+.fab.show{transform:none}
+.drawer-bg{position:fixed;inset:0;background:rgba(14,34,51,.55);z-index:70;opacity:0;pointer-events:none;transition:opacity .35s}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--foam);z-index:71;transform:translateX(100%);transition:transform .5s var(--ease);display:flex;flex-direction:column}
+.open .drawer-bg{opacity:1;pointer-events:auto}
+.open .drawer{transform:none}
+.dr-h{display:flex;justify-content:space-between;align-items:center;padding:1.3rem 1.4rem;border-bottom:1px solid var(--foam-2)}
+.dr-h h3{font-family:var(--serif);font-weight:400;font-size:1.9rem}
+.dr-b{flex:1;overflow:auto;padding:1rem 1.4rem}
+.dr-line{display:grid;grid-template-columns:1fr auto;gap:.2rem 1rem;padding:.8rem 0;border-bottom:1px dashed var(--foam-2)}
+.dr-line .s{font-size:.82rem;opacity:.65}
+.dr-empty{padding:2rem 0;opacity:.7}
+.dr-f{padding:1.2rem 1.4rem;border-top:1px solid var(--foam-2);display:grid;gap:.8rem}
+.dr-f label{font-size:.78rem;font-weight:600}
+.dr-f input{width:100%;padding:.75rem .9rem;border:1px solid color-mix(in srgb,var(--navy) 25%,transparent);border-radius:8px;background:#fff;font:inherit}
+.seg{display:flex;gap:.4rem;flex-wrap:wrap}
+.seg button{border:1px solid color-mix(in srgb,var(--navy) 25%,transparent);border-radius:999px;padding:.45rem .8rem;font-size:.82rem}
+.seg button[aria-pressed=true]{background:var(--navy);color:var(--foam);border-color:var(--navy)}
+.total{display:flex;justify-content:space-between;font-family:var(--serif);font-size:1.6rem}
+.wa-prev{background:#e7f6f1;border-radius:10px 10px 10px 2px;padding:.8rem .9rem;font-size:.82rem;white-space:pre-wrap;display:none;border:1px solid #cfe8df}
+.wa-prev.show{display:block}
+.toast{position:fixed;left:50%;top:5.2rem;transform:translate(-50%,20px);background:var(--navy);color:var(--foam);padding:.7rem 1.1rem;border-radius:999px;font-size:.85rem;z-index:80;opacity:0;transition:all .35s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.reveal{opacity:0;transform:translateY(28px)}
+@media (prefers-reduced-motion:reduce){.cinta-track{animation:none}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="aviso">Muestra hecha por <b>Vonoa</b> para Veleiro's · no es la página oficial<span class="x"> · fotos de ejemplo</span></div>
+
+<!-- Logo: timón + velero (basado en el logo de Veleiro's) -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="timon" viewBox="0 0 64 64">
+    <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+      <circle cx="32" cy="32" r="20"/>
+      <circle cx="32" cy="32" r="16.5"/>
+      <path d="M32 2v10M32 52v10M2 32h10M52 32h10M10.8 10.8l7 7M46.2 46.2l7 7M10.8 53.2l7-7M46.2 17.8l7-7"/>
+    </g>
+    <circle cx="32" cy="2.6" r="2.6" fill="currentColor"/><circle cx="32" cy="61.4" r="2.6" fill="currentColor"/>
+    <circle cx="2.6" cy="32" r="2.6" fill="currentColor"/><circle cx="61.4" cy="32" r="2.6" fill="currentColor"/>
+    <path d="M31 19v20M33 21l9 16H33zM29 24l-7 13h7z" fill="currentColor"/>
+    <path d="M21 40h22l-3 4H24z" fill="#1aa6a6"/>
+  </symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Veleiro's, inicio">
+    <svg id="navTimon"><use href="#timon"/></svg>
+    <div><span>Veleiro's</span><small>MAR Y TIERRA</small></div>
+  </a>
+  <nav class="nav-links">
+    <a class="l wide" href="#aguachiles">Aguachiles</a>
+    <a class="l wide" href="#carta">Carta</a>
+    <a class="l wide" href="#visita">Visítanos</a>
+    <button class="pill wide" id="openOrder">Tu pedido <span class="n" id="navCount">0</span></button>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO: la travesía ============ -->
+<section class="hero" id="hero">
+  <div class="hero-stage">
+    <canvas id="mar" aria-label="Animación: el velero de Veleiro's navega del día a la noche. Toca el mar para que salte un pez."></canvas>
+    <div class="hero-copy">
+      <div class="kicker wide"><i></i>Marisquería · Puerta de Hierro, Zapopan</div>
+      <h1>Veleiro's<em>mar y tierra</em></h1>
+    </div>
+    <div class="coords wide">Posición<b>20.7095° N · 103.4112° O</b>Plaza Unicenter, local 28</div>
+
+    <div class="hero-ctas" id="heroCtas">
+      <a class="btn btn-teal" href="#carta">Ver la carta</a>
+      <a class="btn btn-line" href="#visita">Cómo llegar</a>
+    </div>
+    <div class="chap" data-chap="1"><span class="num">I.</span><p>Zarpa al mediodía con un aguachile bien frío.</p></div>
+    <div class="chap" data-chap="2"><span class="num">II.</span><p>La tarde se va entre tostadas, micheladas y pláticas largas.</p></div>
+    <div class="chap" data-chap="3"><span class="num">III.</span><p>Bienvenido a bordo, <em>marinero</em>.</p></div>
+
+    <div class="hero-hint">
+      <span class="wide">Desliza y zarpamos ↓</span>
+      <span class="tap">Toca el mar: algo salta.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Inmersión + lema real de su carta ============ -->
+<section class="dive" id="dive">
+  <div class="dive-stage">
+    <svg class="wl" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true">
+      <path id="wl1" fill="#1b3a55" d=""/>
+      <path id="wl2" fill="#132d43" d=""/>
+    </svg>
+    <div id="bubbles" aria-hidden="true"></div>
+    <div class="manifesto">
+      <p id="manif">La pasión y el amor por la gastronomía, transformada en cada platillo.</p>
+      <div class="wide">— Así lo dice la carta de Veleiro's</div>
+    </div>
+  </div>
+</section>
+
+<div class="cinta" aria-hidden="true"><div class="cinta-track" id="cinta"></div></div>
+
+<!-- ============ Aguachiles interactivo ============ -->
+<section class="agua" id="aguachiles">
+  <div class="wrap">
+    <div class="bowl-wrap reveal">
+      <svg viewBox="0 0 500 500" aria-hidden="true">
+        <defs>
+          <radialGradient id="shine" cx="38%" cy="32%" r="70%">
+            <stop offset="0" stop-color="#fff" stop-opacity=".28"/>
+            <stop offset=".6" stop-color="#fff" stop-opacity="0"/>
+          </radialGradient>
+          <g id="shrimp"></g>
+          <g id="pepino"><circle r="22" fill="#7cb256"/><circle r="17" fill="#d9efc4"/><circle r="6" fill="#bfe09f"/></g>
+          <g id="cebolla"><path d="M-22 0 A22 22 0 0 1 22 0" fill="none" stroke="#9a4a8c" stroke-width="4"/><path d="M-14 0 A14 14 0 0 1 14 0" fill="none" stroke="#c98abd" stroke-width="3"/></g>
+        </defs>
+        <circle cx="250" cy="262" r="222" fill="#09182400" stroke="#0a1a27" stroke-width="0"/>
+        <ellipse cx="250" cy="268" rx="226" ry="226" fill="#081520" opacity=".55"/>
+        <circle cx="250" cy="250" r="226" fill="#2a2f33"/>
+        <circle cx="250" cy="250" r="226" fill="none" stroke="#3b4248" stroke-width="10" stroke-dasharray="2 9"/>
+        <circle cx="250" cy="250" r="196" id="liquid" fill="#6fae4a"/>
+        <g id="bowl-spin">
+          <g id="extras"></g>
+          <use href="#pepino" x="250" y="250" transform="translate(-90 -70)"/>
+          <use href="#pepino" x="250" y="250" transform="translate(95 60)"/>
+          <use href="#pepino" x="250" y="250" transform="translate(-40 110)"/>
+          <use href="#cebolla" x="250" y="250" transform="translate(70 -95) rotate(30 250 250)"/>
+          <use href="#cebolla" x="250" y="250" transform="translate(-120 40) rotate(-20 250 250)"/>
+          <g id="shrimps"></g>
+        </g>
+        <circle cx="250" cy="250" r="196" fill="url(#shine)" pointer-events="none"/>
+        <circle id="ripple" cx="250" cy="250" r="20" fill="none" stroke="#fff" stroke-width="2" opacity="0"/>
+      </svg>
+    </div>
+    <div>
+      <div class="sec-head reveal">
+        <span class="wide">La especialidad · 150 g de camarón</span>
+        <h2>¿De qué color<br>lo traes <em>hoy</em>?</h2>
+      </div>
+      <p class="reveal" style="opacity:.8;max-width:30rem">Cocido en limón, con pepino y cebolla. Cambia la salsa y mira cómo cambia el plato.</p>
+      <div class="agua-tabs reveal" id="aguaTabs" role="group" aria-label="Tipo de aguachile"></div>
+      <div class="agua-card reveal" id="aguaCard"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Favoritos (horizontal) ============ -->
+<section class="favs" id="favs">
+  <div class="favs-pin" id="favsPin">
+    <div class="wrap favs-head">
+      <h2>Lo que más<br>piden en la mesa</h2>
+      <p>Los platillos que la gente destaca en Google Maps. Agrégalos a tu pedido desde aquí.</p>
+    </div>
+    <div class="favs-track" id="favsTrack"></div>
+  </div>
+</section>
+
+<!-- ============ Carta completa ============ -->
+<section class="carta" id="carta">
+  <div class="wrap">
+    <div class="carta-top">
+      <h2>La carta,<br><em>de proa a popa</em></h2>
+      <div class="mt" role="group" aria-label="Filtrar mar o tierra">
+        <span class="knob" id="knob"></span>
+        <button aria-pressed="true" data-mt="todo">Todo</button>
+        <button aria-pressed="false" data-mt="mar">Mar</button>
+        <button aria-pressed="false" data-mt="tierra">Tierra</button>
+      </div>
+    </div>
+    <div class="cats" id="cats"></div>
+    <div id="menu"></div>
+    <p class="nota">Platillos y precios tomados de la carta impresa de Veleiro's (foto de julio de 2025). Pueden haber cambiado: se confirman al pedir.</p>
+  </div>
+</section>
+
+<!-- ============ Números y reseñas (reales, Google Maps) ============ -->
+<section class="nums">
+  <div class="wrap">
+    <div class="nums-grid">
+      <div class="reveal"><div class="big"><span data-count="4.7" data-dec="1">0</span>★</div><div class="lbl">Calificación en Google Maps</div></div>
+      <div class="reveal"><div class="big" data-count="93">0</div><div class="lbl">reseñas de clientes</div></div>
+      <div class="reveal"><div class="big" id="nPlatos" data-count="0">0</div><div class="lbl">platillos y bebidas en esta carta</div></div>
+      <div class="reveal"><div class="big" data-count="3">0</div><div class="lbl">formas de pedir: en el lugar, desde el auto y a domicilio</div></div>
+    </div>
+    <div class="quotes">
+      <blockquote class="reveal">“Excelente servicio, comida deliciosa y muy tranquilo 10/10.”<cite>Reseña en Google Maps</cite></blockquote>
+      <blockquote class="reveal">“Probé el burrito de marlin y el filete de pescado y todo muy rico.”<cite>Reseña en Google Maps</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Visita ============ -->
+<section class="visita" id="visita">
+  <div class="wrap visita-grid">
+    <div class="sec-head reveal">
+      <span class="wide">Bitácora de visita</span>
+      <h2>Echa el ancla<br>en Puerta de <em>Hierro</em></h2>
+      <p style="opacity:.8;max-width:28rem">Ambiente tranquilo para ir solo o en familia, y tu perro también es bienvenido.</p>
+      <div class="acts">
+        <a class="btn btn-teal" target="_blank" rel="noopener" href="https://www.google.com/maps/place/Veleiro's+Mar+y+Tierra/@20.7095016,-103.4111553,17z/data=!4m6!3m5!1s0x8428af5b2549c09f:0x1028ca320e9feb19!8m2!3d20.7095016!4d-103.4111553">Cómo llegar</a>
+        <a class="btn btn-line" href="tel:+523316531434">Llamar · 33 1653 1434</a>
+        <a class="btn btn-line" target="_blank" rel="noopener" href="https://www.instagram.com/veleiros.restaurante">Instagram</a>
+      </div>
+    </div>
+    <div class="bitacora reveal">
+      <div class="r"><span class="k wide">Puerto</span><span class="v">Av. Real de Acueducto 125, local 28<small>Plaza Unicenter · Puerta de Hierro, 45116 Zapopan, Jal.</small></span></div>
+      <div class="r"><span class="k wide">Horario</span><span class="v">Lunes a viernes · 8:00 a 20:00<br>Sábado y domingo · 12:00 a 20:00<span class="open-now" id="openNow"><i></i><span></span></span></span></div>
+      <div class="r"><span class="k wide">Coordenadas</span><span class="v">20.7095° N · 103.4112° O</span></div>
+      <div class="r"><span class="k wide">Por persona</span><span class="v">$200 – $300</span></div>
+      <div class="r"><span class="k wide">Servicio</span><span class="v">Comer ahí · Desde el auto · A domicilio</span></div>
+    </div>
+  </div>
+  <div class="firma" id="firma" aria-hidden="true">
+    <div class="word" id="firmaWord">Veleiro's</div>
+    <svg viewBox="0 0 1440 200" preserveAspectRatio="none"><path id="fw1" fill="#1b3a55"/><path id="fw2" fill="#132d43"/></svg>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Veleiro's Mar y Tierra · Zapopan, Jalisco</span>
+    <span>Muestra de página por <a href="https://vonoaweb.com" target="_blank" rel="noopener">Vonoa</a> · Fotos de Pexels, de ejemplo</span>
+  </div>
+</footer>
+
+<!-- barquito que marca el rumbo (avance del scroll) -->
+<div class="rumbo" id="rumbo" aria-hidden="true">
+  <svg viewBox="0 0 260 34">
+    <path d="M4 26 Q 17 20 30 26 T 56 26 T 82 26 T 108 26 T 134 26 T 160 26 T 186 26 T 212 26 T 238 26 T 264 26" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.2" stroke-dasharray="3 4"/>
+    <g id="rumboBoat"><path d="M-9 22h18l-3 5h-12z" fill="currentColor"/><path d="M-1 4v18M1 6l7 13H1zM-3 9l-5 10h5z" fill="currentColor"/></g>
+  </svg>
+  <div class="lbl wide"><span>Zarpa</span><span id="rumboTxt">Travesía</span></div>
+</div>
+
+<button class="fab" id="fab"><span>Tu pedido</span><span id="fabTotal">$0</span></button>
+
+<div id="orderUI">
+  <div class="drawer-bg" data-close></div>
+  <aside class="drawer" role="dialog" aria-label="Tu pedido">
+    <div class="dr-h"><h3>Tu pedido</h3><button data-close aria-label="Cerrar" style="font-size:1.6rem">×</button></div>
+    <div class="dr-b" id="drList"></div>
+    <div class="dr-f">
+      <div><label for="nombre">Tu nombre</label><input id="nombre" placeholder="Ej. Ana" autocomplete="off"></div>
+      <div class="seg" id="modo" role="group" aria-label="Cómo lo quieres">
+        <button aria-pressed="true" data-v="para comer ahí">Comer ahí</button>
+        <button aria-pressed="false" data-v="para recoger desde el auto">Desde el auto</button>
+        <button aria-pressed="false" data-v="a domicilio">A domicilio</button>
+      </div>
+      <div class="total"><span>Total</span><span id="drTotal">$0</span></div>
+      <div class="wa-prev" id="waPrev"></div>
+      <button class="btn btn-teal" id="sendWA" style="justify-content:center">Ver mensaje para WhatsApp</button>
+    </div>
+  </aside>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="js/lenis.min.js"></script>
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script>
+/* ===================== CARTA (de la carta impresa, jul-2025) ===================== */
+const T='tierra';
+const CARTA=[
+ {id:'entradas',n:'Entradas',items:[
+  ['Ceviche de pescado',165,'200 g de pescado picado, salsa mexicana, poro frito y aguacate.'],
+  ['Ceviche de camarón',205,'200 g de camarón, salsa mexicana, pepino, preparado de la casa, poro frito y aguacate.'],
+  ['Sashimi de atún',190,'200 g de atún cocido en limón, salsa mexicana, aguacate y picante.'],
+  ['Camarones cucaracha',250,'300 g de camarón con cabeza, frito, con cebolla y la preparación de la casa.'],
+  ['Camarón botanero',238,'225 g de camarón sobre rodajas de pepino con preparado de la casa.'],
+  ['Orden de marlín',270,'300 g de marlín con poro frito y aguacate.'],
+  ['Guacamole',130,'250 g de aguacate, salsa mexicana, totopos y picante.',T]]},
+ {id:'aguachiles',n:'Aguachiles',items:[
+  ['Aguachile tradicional',184,'150 g de camarón en limón, pepino, cebolla y picante verde.'],
+  ['Aguachile rojo',197,'150 g de camarón en limón, pepino, cebolla y picante rojo.'],
+  ['Aguachile tropical',224,'150 g de camarón en limón, pepino, fresa, mango, kiwi y picante rojo.'],
+  ['Aguachile negro',210,'150 g de camarón en limón, pepino, cebolla y picante negro.'],
+  ['Aguachile de pulpo',250,'150 g de pulpo, rojo, verde, negro o tropical.'],
+  ['Consomé de camarón',42,'Caldo de camarón con trozos de camarón y un poco de picante.']]},
+ {id:'cocteles',n:'Cócteles',items:[
+  ['Cóctel de camarón',236,'200 g de camarón con salsa mexicana, pepino y aguacate.'],
+  ['Cóctel de pulpo',263,'150 g de pulpo con salsa mexicana, pepino y aguacate.'],
+  ['Cóctel mixto',257,'200 g de camarón y pulpo con salsa mexicana, pepino y aguacate.']]},
+ {id:'tostadas',n:'Tostadas',items:[
+  ['Tostada de atún',82,'70 g de atún, cebolla, habanero, pepino y aderezo chipotle, con poro frito y aguacate.'],
+  ['Tostada huerfanita',107,'160 g de marlín, pulpo y camarón con aderezo chipotle, poro frito y aguacate.'],
+  ['Tostada guacamaya',78,'65 g de camarón, pepino, cebolla y jitomate con picante de la casa.'],
+  ['Tostada de pulpo',97,'50 g de pulpo con salsa mexicana y aderezo chipotle.'],
+  ['Tostada pulposa',102,'50 g de pulpo en adobo de la casa, pepino, cebolla y picante verde.'],
+  ['Tostada de marlín',86,'100 g de marlín sobre aderezo chipotle, poro frito y aguacate.'],
+  ['Tostada de ceviche de pescado',66,'80 g de pescado picado con mexicana, poro frito y aguacate.'],
+  ['Tostada de ceviche de camarón',84,'Camarón con salsa mexicana, pepino y preparado de la casa.']]},
+ {id:'tacos',n:'Tacos',items:[
+  ['Taco silver',71,'45 g de camarón sobre tortilla con queso, salsa mexicana y aguacate, bañado en salsa de la casa.'],
+  ['Taco frito',71,'55 g de camarón, mayonesa, aguacate y cebolla, bañado en salsa de la casa.'],
+  ['Taco torito',82,'Marlín o camarón en chile güero capeado, sobre tortilla con queso gratinado.'],
+  ['Taco adobado',71,'45 g de camarón en tortilla adobada con queso, salsa mexicana y aguacate.'],
+  ['Taco capeado',58,'25 g de camarón o filete capeado con ensalada de la casa.'],
+  ['Taco mixto',83,'Atún, camarón y pulpo en adobo de la casa, con aguacate.'],
+  ['Taco rubio',83,'Quesadilla de harina, 2 camarones philadelphia empanizados, salsa mexicana y chipotle.'],
+  ['Taco pulposillo',97,'Pulpo al ajillo sobre tortilla con queso gratinado y salsas negras.'],
+  ['Taco gober',84,'45 g de camarón en tortilla con queso, chile poblano y cebolla, ligeramente dorado.'],
+  ['Taco de atún',71,'Atún sellado sobre tortilla con frijoles, cebolla, habanero y chipotle.'],
+  ['Taco ranchero',65,'50 g de bistec de res con cebolla, champiñones y morrón, con queso gratinado.',T]]},
+ {id:'empanadas',n:'Empanadas',items:[
+  ['Empanada de pulpo',104,'50 g de pulpo en empanada frita bañada con salsa de la casa.'],
+  ['Empanada de camarón',78,'50 g de camarón en empanada frita bañada con salsa de la casa.'],
+  ['Empanada de atún',71,'50 g de atún en empanada frita bañada con salsa de la casa.'],
+  ['Empanada de marlín',65,'50 g de marlín en empanada frita bañada con salsa de la casa.'],
+  ['Empanada de res',65,'50 g de bistec de res en empanada frita bañada con salsa de la casa.',T]]},
+ {id:'quekas',n:'Quekas y tortas',items:[
+  ['Quesadilla de camarón',57,'35 g de camarón y 20 g de queso en tortilla de maíz.'],
+  ['Quesadilla de marlín',49,'35 g de marlín y 20 g de queso en tortilla de maíz.'],
+  ['Quesadilla natural',38,'50 g de queso en tortilla de maíz.',T],
+  ['Quesadilla de res',49,'35 g de bistec y 20 g de queso.',T],
+  ['Torta de marlín',112,'100 g de marlín, mayonesa, queso gratinado, aguacate y cebolla, con salsa de la casa.'],
+  ['Torta de camarón',138,'100 g de camarón, queso crema, aguacate y cebolla, con salsa de la casa.']]},
+ {id:'burritos',n:'Burritos',items:[
+  ['Burrito de pulpo',230,'120 g de pulpo, cebolla, champiñones, pimientos y queso, con aderezo chipotle.'],
+  ['Burrito de camarón',191,'120 g de camarón, cebolla, champiñones, pimientos y queso, con chipotle.'],
+  ['Burrito de atún',184,'120 g de atún, cebolla, champiñones, pimientos y queso, con chipotle.'],
+  ['Burrito de marlín',157,'120 g de marlín, cebolla, champiñones, pimientos y queso, con chipotle.'],
+  ['Burrito mixto',230,'120 g de proteína a elegir, con cebolla, champiñones, pimientos y queso.'],
+  ['Burrito de res',151,'120 g de bistec de res, cebolla, champiñones, pimientos y queso.',T]]},
+ {id:'especialidades',n:"Especialidades Veleiro's",items:[
+  ['Filete de pescado al gusto',180,'Empanizado, a la plancha, al ajo, a la diabla o al ajillo. 200 g con ensalada y arroz.'],
+  ['Filete empapelado al vapor',189,'200 g de filete con verduras al vino blanco, ensalada y arroz.'],
+  ['Salmón a las finas hierbas',287,'200 g de salmón a la plancha con aceite de oliva, arroz y ensalada de kiwi, fresa y mango.'],
+  ["Fetuccini Veleiro's",170,'100 g de camarón, champiñón y pimiento flameados al vino blanco en crema de 3 quesos.'],
+  ['Camarones al gusto',203,'Empanizados, a la plancha, al ajo, a la diabla o al ajillo. 220 g con ensalada y arroz.'],
+  ['Camarones rellenos de philadelphia empanizados',223,'160 g de camarón con ensalada, arroz y aderezo chipotle.'],
+  ['Camarones rellenos de philadelphia al coco',243,'160 g de camarón con ensalada, arroz y salsa de mango.'],
+  ['Camarones al coco',230,'160 g de camarón con ensalada, arroz y salsa de mango.'],
+  ['Camarones a la momia',250,'160 g de camarones rellenos de queso envueltos en tocino, con ensalada y arroz.'],
+  ['Camarones al tamarindo',223,'160 g de camarón en salsa de tamarindo con ensalada y arroz.'],
+  ['Hamburguesa de camarón',163,'90 g de camarón, queso y verduras, con papas a la francesa.'],
+  ['Hamburguesa de filete empanizado',144,'90 g de filete de pescado frito con papas a la francesa.']]},
+ {id:'cortes',n:'Cortes',items:[
+  ['Arrachera',249,'250 g de corte al asador con dos guarniciones.',T],
+  ['Rib eye',381,'400 g de corte al asador con dos guarniciones.',T],
+  ['T-bone',380,'550 g de corte al asador con dos guarniciones.',T],
+  ['New York',288,'300 g de corte al asador con dos guarniciones.',T],
+  ['Pechuga al grill',210,'300 g de pechuga con arroz, ensalada verde y verduras al vapor.',T],
+  ['Hamburguesa de res',130,'90 g de molida de res con papas a la francesa.',T]]},
+ {id:'snacks',n:'Snacks',items:[
+  ['Botana familiar',368,'Nuggets, boneless, papas gajo, papas a la francesa, alitas y dedos de queso.',T],
+  ['Boneless de pollo',150,'400 g de boneless de pollo.',T],
+  ['Alitas',151,'550 g de alitas con salsa hot o bbq.',T],
+  ['Nuggets de pollo',118,'400 g de nuggets.',T],
+  ['Papa camote',131,'400 g de papa camote.',T],
+  ['Dedos de queso',125,'7 piezas.',T],
+  ['Cecina',126,'50 g de carne seca preparada con pepino y salsas.',T],
+  ['Papa gajo',104,'400 g de papas gajo.',T],
+  ['Papa a la francesa',91,'400 g de papas a la francesa.',T]]},
+ {id:'bebidas',n:'Micheladas y bebidas',items:[
+  ['Michelada con camarón',139,'Cerveza de media con clamato, salsas negras, caldo de camarón, pepino y cuatro camarones.'],
+  ['Michelada especial',125,'Con toque de mango, tamarindo o chamoy y paleta de hielo.',T],
+  ['Michelada tradicional',110,'Cerveza de media, clamato y salsas negras.',T],
+  ['Cielo rojo',110,'Cerveza de media con clamato, sal y limón.',T],
+  ['Cerveza artesanal Dama',69,'Brown Ale, Pale Ale, IPA y Stout.',T],
+  ['Coco especial',112,'Destilados con agua de coco y sabores de temporada.',T],
+  ['Coco tools',118,'Agua y crema de coco, ron Malibú y leche evaporada.',T],
+  ['Mojito berrie',129,'Ron con frutos macerados de temporada y agua mineral.',T],
+  ['Margarita mango o tamarindo',99,'Frappé con tequila y sabores.',T],
+  ['Piña colada',99,'Ron, jugo de piña, crema de coco y leche evaporada.',T],
+  ['Coco al natural',76,'Coco entero.',T],
+  ['Limonada (½ litro)',45,'También de naranja.',T]]},
+ {id:'postres',n:'Postres',items:[
+  ['Helado frito',115,'De vainilla.',T],
+  ['Brownie',105,'De chocolate con nieve de la casa.',T],
+  ['Nieve de garrafa',105,'Sabor de temporada.',T]]}
+];
+const FAVS=[
+  ['Aguachile tradicional','aguachile.jpg','El clásico verde'],
+  ['Taco frito','tacos.jpg','Destacado en Maps'],
+  ['Cóctel de camarón','coctel.jpg','Para la cruda'],
+  ['Filete de pescado al gusto','filete.jpg','Destacado en Maps'],
+  ['Camarones rellenos de philadelphia empanizados','camarones-rellenos.jpg','Especialidad'],
+  ['Tostada de atún','tostada.jpg','Destacado en Maps'],
+  ['Michelada con camarón','michelada.jpg','Con cuatro camarones'],
+];
+const AGUAS=[
+  {k:'Aguachile tradicional',lbl:'Verde',c:'#6fae4a',extra:''},
+  {k:'Aguachile rojo',lbl:'Rojo',c:'#c2412c',extra:''},
+  {k:'Aguachile negro',lbl:'Negro',c:'#2b2622',extra:''},
+  {k:'Aguachile tropical',lbl:'Tropical',c:'#e2873a',extra:'trop'},
+  {k:'Aguachile de pulpo',lbl:'De pulpo',c:'#b8452f',extra:'pulpo'},
+];
+
+/* índice rápido */
+const ALL={};CARTA.forEach(c=>c.items.forEach(i=>ALL[i[0]]={n:i[0],p:i[1],d:i[2],t:i[3]||'mar',cat:c.n}));
+const fmt=n=>'$'+n.toLocaleString('es-MX');
+
+/* ===================== PEDIDO ===================== */
+const order={};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2200)}
+function setQty(name,d){
+  order[name]=Math.max(0,(order[name]||0)+d); if(!order[name]) delete order[name];
+  renderOrder(); if(d>0) toast(`${name} · agregado`);
+}
+function renderOrder(){
+  let count=0,total=0;Object.entries(order).forEach(([n,q])=>{count+=q;total+=q*ALL[n].p});
+  $('#navCount').textContent=count; const nc=$('#navCount');nc.classList.add('bump');setTimeout(()=>nc.classList.remove('bump'),250);
+  $('#fabTotal').textContent=fmt(total)+' · '+count; $('#fab').classList.toggle('show',count>0);
+  $('#drTotal').textContent=fmt(total);
+  $$('.it').forEach(el=>{const q=order[el.dataset.n]||0;el.classList.toggle('has',q>0);el.querySelector('.q').textContent=q});
+  const L=$('#drList');
+  if(!count){L.innerHTML='<p class="dr-empty">Todavía no hay nada a bordo. Agrega platillos desde la carta.</p>';$('#waPrev').classList.remove('show');return}
+  L.innerHTML=Object.entries(order).map(([n,q])=>`<div class="dr-line"><strong>${n}</strong><span class="qty" style="display:flex;gap:.4rem;align-items:center"><button data-d="-1" data-n="${n}">−</button><span>${q}</span><button data-d="1" data-n="${n}">+</button></span><span class="s">${fmt(ALL[n].p)} c/u</span><span class="s" style="text-align:right">${fmt(ALL[n].p*q)}</span></div>`).join('');
+  if($('#waPrev').classList.contains('show')) $('#waPrev').textContent=msg();
+}
+function msg(){
+  const nom=$('#nombre').value.trim(); const modo=$('#modo [aria-pressed=true]').dataset.v;
+  let t=0;const lines=Object.entries(order).map(([n,q])=>{t+=q*ALL[n].p;return `• ${q} × ${n} (${fmt(q*ALL[n].p)})`});
+  return `¡Hola, Veleiro's!${nom?' Soy '+nom+'.':''} Quiero pedir ${modo}:\n${lines.join('\n')}\nTotal: ${fmt(t)}`;
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-d]'); if(b){setQty(b.dataset.n,+b.dataset.d);return}
+  if(e.target.closest('#openOrder,#fab')) document.body.classList.add('open');
+  if(e.target.closest('[data-close]')) document.body.classList.remove('open');
+});
+$('#modo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#modo button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderOrder()});
+$('#nombre').addEventListener('input',renderOrder);
+$('#sendWA').addEventListener('click',()=>{
+  if(!Object.keys(order).length){toast('Agrega al menos un platillo');return}
+  const p=$('#waPrev');p.textContent=msg();p.classList.add('show');
+  toast('Así le llegaría el mensaje a Veleiro\'s. En la página real, este botón abre WhatsApp.');
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('open')});
+
+/* ===================== construir carta ===================== */
+const menu=$('#menu'),cats=$('#cats');
+CARTA.forEach((c,ci)=>{
+  cats.insertAdjacentHTML('beforeend',`<button data-go="${c.id}" class="${ci?'':'on'}">${c.n}</button>`);
+  menu.insertAdjacentHTML('beforeend',`<div class="cat" id="c-${c.id}"><div class="cat-h"><h3>${c.n}</h3><span class="wide">${String(ci+1).padStart(2,'0')} / ${String(CARTA.length).padStart(2,'0')}</span></div><div class="items">${
+    c.items.map(i=>`<div class="it" data-n="${i[0]}" data-t="${i[3]||'mar'}"><span class="nm">${i[0]}</span><span class="pr">${fmt(i[1])}</span><span class="ds">${i[2]}</span><span class="qty"><button class="minus" data-d="-1" data-n="${i[0]}" aria-label="Quitar ${i[0]}">−</button><span class="q">0</span><button data-d="1" data-n="${i[0]}" aria-label="Agregar ${i[0]}">+</button></span></div>`).join('')}</div></div>`);
+});
+$('#nPlatos').dataset.count=Object.keys(ALL).length;
+cats.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const el=$('#c-'+b.dataset.go);lenis?lenis.scrollTo(el,{offset:-($('#nav').getBoundingClientRect().bottom+70)}):el.scrollIntoView()});
+/* mar / tierra */
+function moveKnob(b){const k=$('#knob');k.style.width=b.offsetWidth+'px';k.style.transform=`translateX(${b.offsetLeft-4}px)`}
+$$('.mt button').forEach(b=>b.addEventListener('click',()=>{
+  $$('.mt button').forEach(x=>x.setAttribute('aria-pressed',x===b));moveKnob(b);
+  const v=b.dataset.mt;
+  $$('.it').forEach(it=>it.hidden=!(v==='todo'||it.dataset.t===v));
+  $$('.cat').forEach(c=>{c.hidden=!c.querySelector('.it:not([hidden])');$(`[data-go="${c.id.slice(2)}"]`).hidden=c.hidden});
+  ScrollTrigger.refresh();
+}));
+requestAnimationFrame(()=>moveKnob($('.mt button')));
+
+/* favoritos */
+$('#favsTrack').innerHTML=FAVS.map(([n,img,tag])=>`<article class="card"><figure><img src="fotos/${img}" alt="${n} (foto de ejemplo)" loading="lazy"><span class="tag wide">${tag}</span></figure><div class="meta"><h3>${n}</h3><span class="price">${fmt(ALL[n].p)}</span></div><p>${ALL[n].d}</p><button class="add" data-d="1" data-n="${n}">+ Agregar</button></article>`).join('')+`<div class="card fin"><span class="wide" style="color:var(--teal-2)">Hay ${Object.keys(ALL).length} más</span><p>Toda la carta, de proa a popa.</p><a class="btn btn-teal" href="#carta" style="align-self:flex-start">Ver la carta</a></div>`;
+
+/* cinta */
+const cintaTxt=['Aguachile negro','Taco gober','Tostada huerfanita','Camarones a la momia','Michelada con camarón','Empanada de pulpo','Taco torito','Fetuccini Veleiro\'s','Rib eye'];
+$('#cinta').innerHTML=[...cintaTxt,...cintaTxt].map(t=>`<span>${t}</span>`).join('');
+
+/* aguachile interactivo */
+const shrimpPos=[[250,175,20],[175,240,-60],[322,228,80],[250,318,170],[195,320,-130],[310,305,130],[255,250,40]];
+/* camarón dibujado por segmentos: cuerpo en C, bandas, lomo, cola en abanico, cabeza con antenas */
+(function(){
+  const R=20,rad=d=>d*Math.PI/180,pt=(a,r=R)=>[Math.cos(rad(a))*r,Math.sin(rad(a))*r];
+  function body(sh){
+    const f=c=>sh?'#000':c;let g='';
+    // cola en abanico (después del último segmento)
+    const [tx,ty]=pt(50,R);
+    [-32,32,0].forEach(o=>g+=`<ellipse cx="${tx+9}" cy="${ty}" rx="10" ry="4.6" fill="${f(o?'#e46c4a':'#ef825f')}" transform="rotate(${50+90+o} ${tx} ${ty})"/>`);
+    // segmentos de la cola hacia la cabeza
+    const segs=[[30,7,6.5],[0,8.5,8],[-30,10,9],[-60,11,10],[-90,12,11],[-120,13,11.5]];
+    segs.forEach(([a,rx,ry])=>{const [x,y]=pt(a);g+=`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f('#f6a07a')}" ${sh?'':'stroke="#ffe9dd" stroke-width="1.6"'} transform="rotate(${a+90} ${x} ${y})"/>`});
+    if(!sh){ // lomo: línea por fuera de la curva + brillo por dentro
+      const arc=(r,a0,a1)=>{const [x0,y0]=pt(a0,r),[x1,y1]=pt(a1,r);return `M${x0} ${y0} A${r} ${r} 0 0 1 ${x1} ${y1}`};
+      g+=`<path d="${arc(R+8,-150,30)}" fill="none" stroke="#d9603f" stroke-width="2.6" stroke-linecap="round"/>`;
+      g+=`<path d="${arc(R-5,-120,10)}" fill="none" stroke="#fff3ec" stroke-width="2" stroke-linecap="round" opacity=".8"/>`;
+    }
+    // cabeza
+    const [hx,hy]=pt(-152,R+1);
+    g+=`<ellipse cx="${hx}" cy="${hy}" rx="15" ry="11" fill="${f('#f08a63')}" transform="rotate(${-152+90} ${hx} ${hy})"/>`;
+    if(!sh){
+      const [ex,ey]=pt(-160,R+5);g+=`<circle cx="${ex}" cy="${ey}" r="2.4" fill="#2a1a14"/>`;
+      g+=`<path d="M${hx-6} ${hy+8} q -20 8 -26 26 M${hx-2} ${hy+10} q -10 14 -9 30" fill="none" stroke="#e0704f" stroke-width="1.4" stroke-linecap="round"/>`;
+      g+=`<path d="M${hx+4} ${hy+9} l -3 9 M${hx+9} ${hy+6} l -1 10 M${hx+13} ${hy+1} l 2 9" stroke="#e0704f" stroke-width="1.6" stroke-linecap="round"/>`;
+    }
+    return g;
+  }
+  $('#shrimp').innerHTML=`<g opacity=".28" transform="translate(3 6)">${body(true)}</g>${body(false)}`;
+  const pos=[[205,185,-20],[300,178,40],[330,265,110],[270,330,170],[180,300,-110],[250,250,60]];
+  $('#shrimps').innerHTML=pos.map(([x,y,r])=>`<use href="#shrimp" transform="translate(${x} ${y}) rotate(${r}) scale(1.25)"/>`).join('');
+})();
+function setAgua(i){
+  const a=AGUAS[i],it=ALL[a.k];
+  $$('#aguaTabs button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+  $('#liquid').setAttribute('fill',a.c);
+  const ex=$('#extras');
+  ex.innerHTML=a.extra==='trop'
+    ? [[200,170,'#d8344a'],[300,180,'#f2b632'],[180,300,'#7fb23c'],[330,280,'#d8344a'],[260,340,'#f2b632'],[150,220,'#f2b632']].map(([x,y,c])=>`<rect x="${x-13}" y="${y-13}" width="26" height="26" rx="5" fill="${c}" transform="rotate(${x%40} ${x} ${y})"/>`).join('')
+    : a.extra==='pulpo' ? [[200,180],[300,190],[170,290],[330,300],[245,345]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="15" fill="#e7c3c9"/><circle cx="${x}" cy="${y}" r="7" fill="#9b4d63"/>`).join('') : '';
+  $('#shrimps').style.opacity=a.extra==='pulpo'?.25:1;
+  $('#aguaCard').innerHTML=`<div class="row"><h3>${it.n}</h3><span class="price">${fmt(it.p)}</span></div><p>${it.d}</p><button class="btn btn-teal" data-d="1" data-n="${it.n}">Agregar a mi pedido</button>`;
+  if(window.gsap){gsap.fromTo('#ripple',{attr:{r:30},opacity:.7},{attr:{r:200},opacity:0,duration:1.1,ease:'power2.out'});gsap.fromTo('#aguaCard',{opacity:0,y:12},{opacity:1,y:0,duration:.5})}
+}
+$('#aguaTabs').innerHTML=AGUAS.map((a,i)=>`<button aria-pressed="false" data-i="${i}"><i style="background:${a.c}"></i>${a.lbl}</button>`).join('');
+$('#aguaTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setAgua(+b.dataset.i)});
+setAgua(0);
+renderOrder();
+
+/* abierto ahora (hora de Guadalajara) */
+(function(){
+  const now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Mexico_City'}));
+  const d=now.getDay(),h=now.getHours()+now.getMinutes()/60;
+  const open = (d>=1&&d<=5) ? (h>=8&&h<20) : (h>=12&&h<20);
+  const el=$('#openNow');el.classList.toggle('closed',!open);el.querySelector('span').textContent=open?'Abierto ahora':'Cerrado ahora';
+})();
+
+/* ===================== EL MAR (canvas) ===================== */
+const cv=$('#mar'),cx=cv.getContext('2d');
+let W=0,H=0,DPR=1,prog=0,wind=0,windT=0,running=true;
+const fishes=[],drops=[];
+function resize(){DPR=Math.min(devicePixelRatio||1,1.75);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0)}
+resize();addEventListener('resize',resize);
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(a,b,t)=>{a=hex(a);b=hex(b);return`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')})`};
+const stars=Array.from({length:110},()=>({x:Math.random(),y:Math.random()*.6,r:Math.random()*1.3+.3,s:Math.random()*6}));
+const LAYERS=[ // fondo → frente
+  {y:.66,a:6,k:.010,s:.5,day:'#7fd3cf',night:'#1b3a55'},
+  {y:.71,a:9,k:.008,s:.7,day:'#3dbab7',night:'#163249'},
+  {y:.77,a:13,k:.0062,s:.9,day:'#1aa6a6',night:'#132d43'},
+  {y:.86,a:16,k:.0048,s:1.1,day:'#11797b',night:'#0e2233'},
+];
+function wy(L,x,t){
+  const amp=L.a*(1+prog*.6)*(Math.min(W,1400)/1200+.2);
+  return H*L.y + Math.sin(x*L.k + t*L.s + wind*.3)*amp + Math.sin(x*L.k*2.3 - t*L.s*1.3)*amp*.35;
+}
+function drawBoat(x,y,ang,sc,night){
+  cx.save();cx.translate(x,y);cx.rotate(ang);cx.scale(sc,sc);
+  const sail=night?'#e9e1d0':'#f4efe4', hull='#0e2233';
+  // mástil
+  cx.fillStyle=hull;cx.fillRect(-2,-150,4,150);
+  // vela mayor (se infla con el viento)
+  const bulge=18+wind*10;
+  cx.fillStyle=sail;cx.beginPath();cx.moveTo(4,-146);cx.quadraticCurveTo(4+bulge+40,-70,6,-12);cx.lineTo(78,-14);cx.quadraticCurveTo(60+bulge*.4,-80,4,-146);cx.fill();
+  cx.strokeStyle='rgba(14,34,51,.25)';cx.lineWidth=1.2;cx.beginPath();cx.moveTo(12,-110);cx.lineTo(50,-40);cx.stroke();
+  // foque
+  cx.fillStyle=sail;cx.beginPath();cx.moveTo(-4,-138);cx.quadraticCurveTo(-30-bulge*.6,-70,-6,-14);cx.lineTo(-72,-14);cx.closePath();cx.fill();
+  // bandera
+  const fl=Math.sin(performance.now()/180)*4;
+  cx.fillStyle='#1aa6a6';cx.beginPath();cx.moveTo(2,-150);cx.lineTo(30,-146+fl);cx.lineTo(2,-138);cx.fill();
+  // casco
+  cx.fillStyle=hull;cx.beginPath();cx.moveTo(-98,-8);cx.lineTo(104,-8);cx.quadraticCurveTo(88,22,62,26);cx.lineTo(-70,26);cx.quadraticCurveTo(-90,18,-98,-8);cx.fill();
+  cx.fillStyle='#1aa6a6';cx.fillRect(-92,2,190,5);
+  // ojos de buey
+  cx.fillStyle=night?'#f2d48a':'#f4efe4';[-50,-25,0,25].forEach(px=>{cx.beginPath();cx.arc(px,14,3.2,0,7);cx.fill()});
+  cx.restore();
+}
+function drawFish(f){
+  cx.save();cx.translate(f.x,f.y);cx.rotate(Math.atan2(f.vy,f.vx));
+  cx.fillStyle=f.c;cx.beginPath();cx.ellipse(0,0,16,7,0,0,7);cx.fill();
+  cx.beginPath();cx.moveTo(-12,0);cx.lineTo(-24,-8);cx.lineTo(-24,8);cx.fill();
+  cx.fillStyle='#0e2233';cx.beginPath();cx.arc(8,-2,1.8,0,7);cx.fill();
+  cx.restore();
+}
+function splash(x,y,n=12){for(let i=0;i<n;i++)drops.push({x,y,vx:(Math.random()-.5)*4,vy:-Math.random()*5-2,l:1})}
+cv.addEventListener('pointerdown',e=>{
+  const r=cv.getBoundingClientRect(),x=e.clientX-r.left;
+  const sea=wy(LAYERS[2],x,performance.now()/1000);
+  const dir=x<W/2?1:-1;
+  fishes.push({x,y:sea+10,vx:dir*(2+Math.random()*1.5),vy:-(9+Math.random()*3),c:Math.random()<.5?'#1aa6a6':'#f29b78',in:false,sp:0});
+  splash(x,sea);
+});
+cv.addEventListener('pointermove',e=>{windT=(e.clientX/innerWidth-.5)*2});
+new IntersectionObserver(([en])=>running=en.isIntersecting).observe(cv);
+
+let last=performance.now();
+function frame(now){
+  requestAnimationFrame(frame);
+  if(!running)return;
+  const t=now/1000;wind+=(windT-wind)*.03;
+  const night=Math.min(1,Math.max(0,(prog-.33)/.45));
+  // cielo
+  const g=cx.createLinearGradient(0,0,0,H*.75);
+  g.addColorStop(0,mix('#cfeeea','#0a1a28',night));g.addColorStop(1,mix('#f4efe4','#1b3a55',night));
+  cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  // estrellas
+  if(night>.05){cx.fillStyle='#f4efe4';stars.forEach(s=>{cx.globalAlpha=night*(.5+.5*Math.sin(t*1.5+s.s));cx.beginPath();cx.arc(s.x*W,s.y*H,s.r,0,7);cx.fill()});cx.globalAlpha=1}
+  // sol que baja / luna que sube
+  const mob=W<720, sunX=mob?W*.8:W*.6, sunY=H*((mob?.3:.16)+prog*1.25), moonY=H*(.75-night*.55);
+  if(night<1){cx.globalAlpha=1-night;cx.fillStyle='#f6d58a';cx.beginPath();cx.arc(sunX,sunY,Math.min(W,H)*.075,0,7);cx.fill();cx.globalAlpha=1}
+  if(night>0){cx.globalAlpha=night;cx.fillStyle='#f4efe4';cx.beginPath();cx.arc(W*.2,moonY,Math.min(W,H)*.045,0,7);cx.fill();cx.fillStyle=mix('#cfeeea','#0a1a28',night);cx.beginPath();cx.arc(W*.2+12,moonY-6,Math.min(W,H)*.042,0,7);cx.fill();cx.globalAlpha=1}
+  // olas
+  const boatX=W*(.34+prog*.56), boatL=LAYERS[2];
+  LAYERS.forEach((L,li)=>{
+    cx.fillStyle=mix(L.day,L.night,night);
+    cx.beginPath();cx.moveTo(0,H);
+    for(let x=0;x<=W+20;x+=14)cx.lineTo(x,wy(L,x,t));
+    cx.lineTo(W,H);cx.fill();
+    // reflejo de luna/sol en el agua
+    if(li===1){cx.fillStyle=night>.5?'rgba(244,239,228,.18)':'rgba(255,255,255,.22)';const rx=night>.5?W*.2:(W<720?W*.8:W*.6);for(let k=0;k<6;k++){const yy=H*(.73+k*.035);cx.fillRect(rx-40+Math.sin(t*2+k)*14,yy,80-k*10,2)}}
+    if(li===2){ // velero va en esta capa
+      const by=wy(L,boatX,t), dy=wy(L,boatX+6,t)-wy(L,boatX-6,t);
+      const sc=Math.min(1.15,Math.max(.55,W/1300));
+      drawBoat(boatX,by+4,Math.atan2(dy,12)*.9+wind*.05,sc,night>.5);
+      // estela
+      cx.strokeStyle='rgba(244,239,228,.55)';cx.lineWidth=2;cx.beginPath();
+      for(let i=0;i<8;i++){const xx=boatX-100*sc-i*18;cx.moveTo(xx,wy(L,xx,t)+8);cx.lineTo(xx-10,wy(L,xx-10,t)+8)}cx.stroke();
+    }
+  });
+  // peces que saltan
+  for(let i=fishes.length-1;i>=0;i--){const f=fishes[i];f.x+=f.vx;f.y+=f.vy;f.vy+=.38;drawFish(f);
+    const sea=wy(LAYERS[2],f.x,t);if(f.vy>0&&f.y>sea+6){splash(f.x,sea,8);fishes.splice(i,1)}}
+  cx.fillStyle='rgba(244,239,228,.9)';
+  for(let i=drops.length-1;i>=0;i--){const d=drops[i];d.x+=d.vx;d.y+=d.vy;d.vy+=.3;d.l-=.03;cx.globalAlpha=Math.max(0,d.l);cx.beginPath();cx.arc(d.x,d.y,2.2,0,7);cx.fill();if(d.l<=0)drops.splice(i,1)}
+  cx.globalAlpha=1;
+}
+requestAnimationFrame(frame);
+
+/* ===================== olas SVG (inmersión y pie) ===================== */
+function wavePath(t,amp,off,base,w=1440,h=300){let d=`M0 ${h} L0 ${base}`;for(let x=0;x<=w;x+=40)d+=` L${x} ${base+Math.sin(x*.006+t+off)*amp+Math.sin(x*.013-t*1.3)*amp*.4}`;return d+` L${w} ${h}Z`}
+function svgWaves(now){
+  const t=now/1000;
+  $('#fw1').setAttribute('d',wavePath(t*.8,12,0,70,1440,200));$('#fw2').setAttribute('d',wavePath(t,14,2,100,1440,200));
+  requestAnimationFrame(svgWaves);
+}
+requestAnimationFrame(svgWaves);
+
+/* burbujas */
+const bb=$('#bubbles');for(let i=0;i<22;i++){const s=4+Math.random()*16;bb.insertAdjacentHTML('beforeend',`<span class="bub" style="left:${Math.random()*100}%;width:${s}px;height:${s}px"></span>`)}
+
+/* manifiesto palabra por palabra */
+const mp=$('#manif');const teal=['pasión','amor','platillo.'];
+mp.innerHTML=mp.textContent.split(' ').map(w=>`<span class="w${teal.includes(w)?' t':''}">${w}</span>`).join(' ');
+
+/* ===================== SCROLL (Lenis + GSAP) ===================== */
+let lenis=null;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+gsap.registerPlugin(ScrollTrigger);
+if(!reduce){
+  lenis=new Lenis({lerp:.09});
+  lenis.on('scroll',ScrollTrigger.update);
+  gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+}
+
+/* travesía: día → noche, el barco cruza */
+const hero=$('#hero'),nav=$('#nav');
+ScrollTrigger.create({trigger:hero,start:'top top',end:'bottom bottom',scrub:true,onUpdate:s=>{
+  prog=s.progress;hero.classList.toggle('night',prog>.42);
+}});
+const ht=gsap.timeline({scrollTrigger:{trigger:hero,start:'top top',end:'bottom bottom',scrub:.6}});
+ht.to(".hero-copy",{yPercent:-30,opacity:0,duration:.1},0.02)
+  .to('#heroCtas,.hero-hint,.coords',{opacity:0,y:-20,duration:.08},0.04)
+  .fromTo('[data-chap="1"]',{opacity:0,y:30},{opacity:1,y:0,duration:.08},.12).to('[data-chap="1"]',{opacity:0,y:-30,duration:.08},.32)
+  .fromTo('[data-chap="2"]',{opacity:0,y:30},{opacity:1,y:0,duration:.08},.40).to('[data-chap="2"]',{opacity:0,y:-30,duration:.08},.60)
+  .fromTo('[data-chap="3"]',{opacity:0,y:30},{opacity:1,y:0,duration:.08},.68).to('[data-chap="3"]',{opacity:1,duration:.24},.76);
+
+/* inmersión: el nivel del agua sube sobre la pantalla */
+const dive=$('#dive');
+ScrollTrigger.create({trigger:dive,start:'top bottom',end:'bottom bottom',scrub:true,onUpdate:s=>{
+  const p=s.progress,t=performance.now()/1000;
+  const svg=$('.dive svg.wl');svg.style.top=(-10+(1-p)*0)+'vh';
+  $('#wl1').setAttribute('d',wavePath(t,16,0,40+p*-60));$('#wl2').setAttribute('d',wavePath(t*1.2,18,1.5,70+p*-80));
+  const words=$$('#manif .w');const on=Math.round(Math.max(0,(p-.25)/.65)*words.length);
+  words.forEach((w,i)=>w.classList.toggle('on',i<on));
+}});
+gsap.to('.bub',{y:()=>-innerHeight*1.4,stagger:{each:.05,from:'random'},ease:'none',scrollTrigger:{trigger:dive,start:'top bottom',end:'bottom top',scrub:true}});
+
+/* nav: color según sección */
+function navState(){
+  const y=scrollY,hh=hero.offsetHeight;
+  nav.classList.toggle('night',y<hh&&prog>.42);
+  nav.classList.toggle('solid',y>hh-80);
+  const dark=[...$$('.dive,.agua,.visita')].some(s=>{const r=s.getBoundingClientRect();return r.top<70&&r.bottom>70});
+  nav.classList.toggle('dark',dark);
+  $('#navTimon').style.transform=`rotate(${y*.25}deg)`;
+  // rumbo
+  const max=document.documentElement.scrollHeight-innerHeight,p=Math.min(1,y/max);
+  $('#rumboBoat').setAttribute('transform',`translate(${10+p*236} ${Math.sin(y*.02)*1.5}) rotate(${Math.sin(y*.03)*6})`);
+  const secs=[['hero','Travesía'],['dive','Inmersión'],['aguachiles','Aguachiles'],['favs','Favoritos'],['carta','La carta'],['visita','Puerto']];
+  let cur='Travesía';secs.forEach(([id,l])=>{if($('#'+id).getBoundingClientRect().top<innerHeight*.5)cur=l});$('#rumboTxt').textContent=cur;
+  const r=$('#rumbo');const under=[...$$('.dive,.agua,.visita,.nums')].some(s=>{const b=s.getBoundingClientRect();return b.top<innerHeight-20&&b.bottom>innerHeight-20});
+  r.classList.toggle('dark',under||(y<hh&&prog>.42));
+}
+addEventListener('scroll',navState,{passive:true});navState();
+
+/* aguachile: el plato gira lento */
+gsap.to('#bowl-spin',{rotation:360,duration:90,repeat:-1,ease:'none',svgOrigin:'250 250'});
+
+/* favoritos horizontales (solo escritorio) */
+ScrollTrigger.matchMedia({
+  '(min-width: 761px)':()=>{
+    const tr=$('#favsTrack');
+    const dist=()=>tr.scrollWidth-innerWidth+40;
+    const tw=gsap.to(tr,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'#favs',start:'top top',end:()=>'+='+dist(),pin:'#favsPin',scrub:.8,invalidateOnRefresh:true}});
+    $$('.card img').forEach(img=>gsap.to(img,{yPercent:8,ease:'none',scrollTrigger:{trigger:img,containerAnimation:tw,start:'left right',end:'right left',scrub:true}}));
+  }
+});
+
+/* reveals */
+$$('.reveal').forEach(el=>gsap.to(el,{opacity:1,y:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
+
+/* categorías activas */
+$$('.cat').forEach(c=>ScrollTrigger.create({trigger:c,start:'top 40%',end:'bottom 40%',onToggle:s=>{if(s.isActive){$$('#cats button').forEach(b=>b.classList.toggle('on',b.dataset.go===c.id.slice(2)));const b=$(`[data-go="${c.id.slice(2)}"]`);cats.scrollTo({left:b.offsetLeft-20,behavior:'smooth'})}}}));
+
+/* contadores */
+$$('[data-count]').forEach(el=>{
+  const target=+el.dataset.count,dec=+(el.dataset.dec||0);
+  ScrollTrigger.create({trigger:el,start:'top 85%',once:true,onEnter:()=>{const o={v:0};gsap.to(o,{v:target,duration:1.8,ease:'power2.out',onUpdate:()=>el.textContent=o.v.toFixed(dec)})}});
+});
+
+/* firma del pie: la palabra emerge del agua */
+gsap.fromTo('#firmaWord',{yPercent:60},{yPercent:0,ease:'none',scrollTrigger:{trigger:'#firma',start:'top bottom',end:'bottom bottom',scrub:true}});
+
+/* anclas con Lenis */
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id.length<2)return;const el=$(id);if(!el)return;e.preventDefault();lenis?lenis.scrollTo(el,{offset:id==='#carta'?-60:0}):el.scrollIntoView({behavior:'smooth'})}));
+function navH(){const n=$('#nav').getBoundingClientRect();document.documentElement.style.setProperty('--navh',(n.bottom-2)+'px')}
+navH();addEventListener('resize',navH);
+addEventListener('load',()=>{navH();ScrollTrigger.refresh()});
+</script>
+</body>
+</html>
