@@ -348,18 +348,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
         </defs>
         <circle cx="250" cy="262" r="222" fill="#09182400" stroke="#0a1a27" stroke-width="0"/>
         <ellipse cx="250" cy="268" rx="226" ry="226" fill="#081520" opacity=".55"/>
-        <circle cx="250" cy="250" r="226" fill="#2a2f33"/>
-        <circle cx="250" cy="250" r="226" fill="none" stroke="#3b4248" stroke-width="10" stroke-dasharray="2 9"/>
+        <radialGradient id="plato" cx="45%" cy="40%" r="62%"><stop offset="0" stop-color="#3a4147"/><stop offset=".85" stop-color="#23282c"/><stop offset="1" stop-color="#1a1e21"/></radialGradient>
+        <radialGradient id="borde" cx="50%" cy="50%" r="50%"><stop offset=".86" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient>
+        <circle cx="250" cy="250" r="226" fill="url(#plato)"/>
+        <circle cx="250" cy="250" r="200" fill="none" stroke="#14181b" stroke-width="6" opacity=".6"/>
         <circle cx="250" cy="250" r="196" id="liquid" fill="#6fae4a"/>
         <g id="bowl-spin">
           <g id="extras"></g>
-          <use href="#pepino" x="250" y="250" transform="translate(-90 -70)"/>
-          <use href="#pepino" x="250" y="250" transform="translate(95 60)"/>
-          <use href="#pepino" x="250" y="250" transform="translate(-40 110)"/>
-          <use href="#cebolla" x="250" y="250" transform="translate(70 -95) rotate(30 250 250)"/>
-          <use href="#cebolla" x="250" y="250" transform="translate(-120 40) rotate(-20 250 250)"/>
+          <use href="#pepino" x="250" y="250" transform="translate(-30 -28)"/>
+          <use href="#pepino" x="250" y="250" transform="translate(34 -10)"/>
+          <use href="#pepino" x="250" y="250" transform="translate(-6 38)"/>
+          <use href="#cebolla" x="250" y="250" transform="translate(10 -52)"/>
+          <use href="#cebolla" x="250" y="250" transform="translate(-48 20) rotate(-60 250 250)"/>
+          <use href="#cebolla" x="250" y="250" transform="translate(46 40) rotate(70 250 250)"/>
           <g id="shrimps"></g>
         </g>
+        <circle cx="250" cy="250" r="196" fill="url(#borde)" pointer-events="none"/>
         <circle cx="250" cy="250" r="196" fill="url(#shine)" pointer-events="none"/>
         <circle id="ripple" cx="250" cy="250" r="20" fill="none" stroke="#fff" stroke-width="2" opacity="0"/>
       </svg>
@@ -690,35 +694,31 @@ $('#cinta').innerHTML=[...cintaTxt,...cintaTxt].map(t=>`<span>${t}</span>`).join
 
 /* aguachile interactivo */
 const shrimpPos=[[250,175,20],[175,240,-60],[322,228,80],[250,318,170],[195,320,-130],[310,305,130],[255,250,40]];
-/* camarón dibujado por segmentos: cuerpo en C, bandas, lomo, cola en abanico, cabeza con antenas */
+/* camarón de aguachile: pelado, abierto en mariposa, sin cabeza; curva suave y colita roja */
 (function(){
-  const R=20,rad=d=>d*Math.PI/180,pt=(a,r=R)=>[Math.cos(rad(a))*r,Math.sin(rad(a))*r];
+  const R=34,rad=d=>d*Math.PI/180,pt=(a,r=R)=>[Math.cos(rad(a))*r,Math.sin(rad(a))*r];
   function body(sh){
     const f=c=>sh?'#000':c;let g='';
-    // cola en abanico (después del último segmento)
-    const [tx,ty]=pt(50,R);
-    [-32,32,0].forEach(o=>g+=`<ellipse cx="${tx+9}" cy="${ty}" rx="10" ry="4.6" fill="${f(o?'#e46c4a':'#ef825f')}" transform="rotate(${50+90+o} ${tx} ${ty})"/>`);
-    // segmentos de la cola hacia la cabeza
-    const segs=[[30,7,6.5],[0,8.5,8],[-30,10,9],[-60,11,10],[-90,12,11],[-120,13,11.5]];
-    segs.forEach(([a,rx,ry])=>{const [x,y]=pt(a);g+=`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f('#f6a07a')}" ${sh?'':'stroke="#ffe9dd" stroke-width="1.6"'} transform="rotate(${a+90} ${x} ${y})"/>`});
-    if(!sh){ // lomo: línea por fuera de la curva + brillo por dentro
-      const arc=(r,a0,a1)=>{const [x0,y0]=pt(a0,r),[x1,y1]=pt(a1,r);return `M${x0} ${y0} A${r} ${r} 0 0 1 ${x1} ${y1}`};
-      g+=`<path d="${arc(R+8,-150,30)}" fill="none" stroke="#d9603f" stroke-width="2.6" stroke-linecap="round"/>`;
-      g+=`<path d="${arc(R-5,-120,10)}" fill="none" stroke="#fff3ec" stroke-width="2" stroke-linecap="round" opacity=".8"/>`;
-    }
-    // cabeza
-    const [hx,hy]=pt(-152,R+1);
-    g+=`<ellipse cx="${hx}" cy="${hy}" rx="15" ry="11" fill="${f('#f08a63')}" transform="rotate(${-152+90} ${hx} ${hy})"/>`;
+    // colita
+    const [tx,ty]=pt(-28);
+    [-30,30,0].forEach(o=>g+=`<ellipse cx="${tx+8}" cy="${ty}" rx="9" ry="4.4" fill="${f(o?'#d9482e':'#e8603f')}" transform="rotate(${-28+90+o} ${tx} ${ty})"/>`);
+    // cuerpo: segmentos de la cola (delgada) al corte (grueso)
+    const segs=[[-40,6,5],[-56,7.5,6.5],[-72,9,8],[-88,10.5,9],[-104,11.5,10],[-120,12.5,10.5],[-136,13,11]];
+    segs.forEach(([a,rx,ry])=>{const [x,y]=pt(a);g+=`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f('#f7c2ab')}" transform="rotate(${a+90} ${x} ${y})"/>`});
     if(!sh){
-      const [ex,ey]=pt(-160,R+5);g+=`<circle cx="${ex}" cy="${ey}" r="2.4" fill="#2a1a14"/>`;
-      g+=`<path d="M${hx-6} ${hy+8} q -20 8 -26 26 M${hx-2} ${hy+10} q -10 14 -9 30" fill="none" stroke="#e0704f" stroke-width="1.4" stroke-linecap="round"/>`;
-      g+=`<path d="M${hx+4} ${hy+9} l -3 9 M${hx+9} ${hy+6} l -1 10 M${hx+13} ${hy+1} l 2 9" stroke="#e0704f" stroke-width="1.6" stroke-linecap="round"/>`;
+      // franjas naranjas sobre cada segmento (el color típico del camarón curtido en limón)
+      segs.forEach(([a,rx,ry])=>{const [x1,y1]=pt(a,R-ry*.9),[x2,y2]=pt(a,R+ry*.9);g+=`<path d="M${x1} ${y1} L${x2} ${y2}" stroke="#ef8a64" stroke-width="${rx*.42}" stroke-linecap="round" opacity=".6"/>`});
+      // corte en mariposa al centro
+      const arc=(r,a0,a1)=>{const [x0,y0]=pt(a0,r),[x1,y1]=pt(a1,r);return `M${x0} ${y0} A${r} ${r} 0 0 1 ${x1} ${y1}`};
+      g+=`<path d="${arc(R,-140,-45)}" fill="none" stroke="#fde9e0" stroke-width="2.2" stroke-linecap="round"/>`;
+      g+=`<path d="${arc(R+1.2,-140,-45)}" fill="none" stroke="#e07454" stroke-width=".9" stroke-linecap="round" opacity=".6"/>`;
     }
     return g;
   }
-  $('#shrimp').innerHTML=`<g opacity=".28" transform="translate(3 6)">${body(true)}</g>${body(false)}`;
-  const pos=[[205,185,-20],[300,178,40],[330,265,110],[270,330,170],[180,300,-110],[250,250,60]];
-  $('#shrimps').innerHTML=pos.map(([x,y,r])=>`<use href="#shrimp" transform="translate(${x} ${y}) rotate(${r}) scale(1.25)"/>`).join('');
+  $('#shrimp').innerHTML=`<g opacity=".22" transform="translate(2 5)">${body(true)}</g>${body(false)}`;
+  // acomodados en círculo, como se sirve el aguachile
+  $('#shrimps').innerHTML=Array.from({length:7},(_,k)=>{const a=k*360/7+8,x=250+Math.cos(rad(a))*134,y=250+Math.sin(rad(a))*134;
+    return `<use href="#shrimp" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a+180}) scale(.95) translate(0 34)"/>`}).join('');
 })();
 function setAgua(i){
   const a=AGUAS[i],it=ALL[a.k];
