@@ -126,12 +126,14 @@ a{color:inherit}
 
 /* ---------- favoritos (horizontal) ---------- */
 .favs{background:var(--foam);position:relative}
-.favs-pin{height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.favs-pin{height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:safe center;overflow:hidden;padding:calc(var(--navh,6.3rem) + .8rem) 0 4.2rem}
 .favs-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:clamp(1rem,3vh,2.2rem)}
-.favs-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,5.5vw,4.8rem);line-height:.95}
+.favs-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,min(5.5vw,7.5vh),4.8rem);line-height:.95}
 .favs-head p{max-width:22rem;opacity:.75}
 .favs-track{display:flex;gap:1.4rem;padding-left:max(1.25rem,calc((100vw - 1240px)/2));width:max-content;will-change:transform}
-.card{width:clamp(230px,min(26vw,40vh),360px);flex:none;position:relative}
+.card{width:clamp(160px,min(26vw,32vh),360px);flex:none;position:relative}
+.card .tag{white-space:nowrap;max-width:calc(100% - 1.6rem);overflow:hidden;text-overflow:ellipsis}
+@media (min-width:761px) and (max-height:800px){.card p{display:none}.card{width:clamp(160px,min(26vw,30vh),360px)}.card h3{font-size:1.3rem}}
 .card figure{aspect-ratio:3/4;overflow:hidden;border-radius:4px;position:relative;background:var(--foam-2)}
 .card img{width:100%;height:120%;object-fit:cover;transform:translateY(-8%)}
 .card .tag{position:absolute;top:.8rem;left:.8rem;background:var(--foam);color:var(--navy);border-radius:999px;padding:.3rem .7rem;font-size:.7rem}
@@ -607,13 +609,13 @@ const CARTA=[
   ['Nieve de garrafa',105,'Sabor de temporada.',T]]}
 ];
 const FAVS=[
-  ['Aguachile tradicional','aguachile.jpg','El clásico verde'],
-  ['Taco frito','tacos.jpg','Destacado en Maps'],
+  ['Aguachile tradicional','aguachile.jpg','Clásico'],
+  ['Taco frito','tacos.jpg','Top en Maps'],
   ['Cóctel de camarón','coctel.jpg','Para la cruda'],
-  ['Filete de pescado al gusto','filete.jpg','Destacado en Maps'],
+  ['Filete de pescado al gusto','filete.jpg','Top en Maps'],
   ['Camarones rellenos de philadelphia empanizados','camarones-rellenos.jpg','Especialidad'],
-  ['Tostada de atún','tostada.jpg','Destacado en Maps'],
-  ['Michelada con camarón','michelada.jpg','Con cuatro camarones'],
+  ['Tostada de atún','tostada.jpg','Top en Maps'],
+  ['Michelada con camarón','michelada.jpg','Con 4 camarones'],
 ];
 const AGUAS=[
   {k:'Aguachile tradicional',lbl:'Verde',c:'#6fae4a',extra:''},
