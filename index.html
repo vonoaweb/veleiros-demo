@@ -86,6 +86,8 @@ a{color:inherit}
 .btn-teal{background:var(--teal);color:var(--foam)}
 .btn-teal:hover{background:var(--teal-d)}
 .btn-line{border:1px solid currentColor}
+.hero-ctas .btn-teal{background:var(--navy);box-shadow:0 10px 24px -12px rgba(14,34,51,.6)}.hero-ctas .btn-teal:hover{background:var(--navy-3)}
+.hero-ctas .btn-line{background:var(--foam);border-color:var(--foam);color:var(--navy)}
 .coords{position:absolute;right:clamp(1.2rem,4vw,3rem);top:clamp(6.5rem,14vh,9rem);text-align:right;font-variant-numeric:tabular-nums}
 .coords b{display:block;font-family:var(--serif);font-weight:400;font-size:1.5rem;letter-spacing:0;text-transform:none;font-stretch:100%}
 @media (max-width:720px){
@@ -765,7 +767,7 @@ renderOrder();
 const cv=$('#mar'),cx=cv.getContext('2d');
 let W=0,H=0,DPR=1,prog=0,wind=0,windT=0,running=true;
 const fishes=[],drops=[];
-function resize(){DPR=Math.min(devicePixelRatio||1,1.75);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0)}
+function resize(){DPR=Math.min(devicePixelRatio||1,3);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0)}
 resize();addEventListener('resize',resize);
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const mix=(a,b,t)=>{a=hex(a);b=hex(b);return`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')})`};
@@ -832,18 +834,18 @@ function frame(now){
   // estrellas
   if(night>.05){cx.fillStyle='#f4efe4';stars.forEach(s=>{cx.globalAlpha=night*(.5+.5*Math.sin(t*1.5+s.s));cx.beginPath();cx.arc(s.x*W,s.y*H,s.r,0,7);cx.fill()});cx.globalAlpha=1}
   // sol que baja / luna que sube
-  const mob=W<720, sunX=mob?W*.8:W*.6, sunY=H*((mob?.3:.16)+prog*1.25), moonY=H*(.75-night*.55);
-  if(night<1){cx.globalAlpha=1-night;cx.fillStyle='#f6d58a';cx.beginPath();cx.arc(sunX,sunY,Math.min(W,H)*.075,0,7);cx.fill();cx.globalAlpha=1}
+  const mob=W<720, sunX=mob?W*.8:W*.76, sunY=H*((mob?.3:.36)+prog*1.05), moonY=H*(.75-night*.55);
+  if(night<1){const sr=Math.min(W,H)*.075;cx.globalAlpha=1-night;const hg=cx.createRadialGradient(sunX,sunY,sr*.8,sunX,sunY,sr*2.6);hg.addColorStop(0,'rgba(246,213,138,.45)');hg.addColorStop(1,'rgba(246,213,138,0)');cx.fillStyle=hg;cx.beginPath();cx.arc(sunX,sunY,sr*2.6,0,7);cx.fill();cx.fillStyle='#f6d58a';cx.beginPath();cx.arc(sunX,sunY,sr,0,7);cx.fill();cx.globalAlpha=1}
   if(night>0){cx.globalAlpha=night;cx.fillStyle='#f4efe4';cx.beginPath();cx.arc(W*.2,moonY,Math.min(W,H)*.045,0,7);cx.fill();cx.fillStyle=mix('#cfeeea','#0a1a28',night);cx.beginPath();cx.arc(W*.2+12,moonY-6,Math.min(W,H)*.042,0,7);cx.fill();cx.globalAlpha=1}
   // olas
   const boatX=W*(.34+prog*.56), boatL=LAYERS[2];
   LAYERS.forEach((L,li)=>{
     cx.fillStyle=mix(L.day,L.night,night);
     cx.beginPath();cx.moveTo(0,H);
-    for(let x=0;x<=W+20;x+=14)cx.lineTo(x,wy(L,x,t));
+    let px=0,py=wy(L,0,t);cx.lineTo(px,py);for(let x=6;x<=W+12;x+=6){const ny=wy(L,x,t);cx.quadraticCurveTo(px,py,(px+x)/2,(py+ny)/2);px=x;py=ny}cx.lineTo(px,py);
     cx.lineTo(W,H);cx.fill();
     // reflejo de luna/sol en el agua
-    if(li===1){cx.fillStyle=night>.5?'rgba(244,239,228,.18)':'rgba(255,255,255,.22)';const rx=night>.5?W*.2:(W<720?W*.8:W*.6);for(let k=0;k<6;k++){const yy=H*(.73+k*.035);cx.fillRect(rx-40+Math.sin(t*2+k)*14,yy,80-k*10,2)}}
+    if(li===1){cx.fillStyle=night>.5?'rgba(244,239,228,.18)':'rgba(255,255,255,.22)';const rx=night>.5?W*.2:(W<720?W*.8:W*.76);for(let k=0;k<6;k++){const yy=H*(.73+k*.035);cx.fillRect(rx-40+Math.sin(t*2+k)*14,yy,80-k*10,2)}}
     if(li===2){ // velero va en esta capa
       const by=wy(L,boatX,t), dy=wy(L,boatX+6,t)-wy(L,boatX-6,t);
       const sc=Math.min(1.15,Math.max(.55,W/1300));
